@@ -1,0 +1,108 @@
+1. Why test pyramid is important? Explain in detail:
+
+The test pyramid is important because it ensures a balanced testing strategy—focusing heavily on fast, 
+reliable unit tests at the base, supported by integration tests in the middle, 
+and fewer but critical end-to-end tests at the top.
+This structure reduces cost, increases speed, and improves software quality.
+
+What is the Test Pyramid?  
+
+The test pyramid, introduced by Mike Cohn, is a conceptual framework for organizing automated tests in layers:
+
+Unit Tests (Base): Small, fast, isolated tests for individual components.
+
+Integration Tests (Middle): Validate interactions between modules or services.
+
+End-to-End (E2E) Tests (Top): Simulate real user scenarios across the entire system.
+
+Why It’s Important
+
+1. Efficiency and Speed
+
+Unit tests run quickly and catch most bugs early.
+
+They allow developers to iterate faster without waiting for slow, brittle end-to-end tests.
+This accelerates CI/CD pipelines and reduces feedback loops.
+
+2. Cost-Effectiveness
+
+Lower-level tests (unit/integration) are cheaper to write and maintain compared to complex end-to-end tests.
+
+Relying too much on E2E tests leads to fragile suites that break due to minor UI changes.
+
+3. Reliability
+
+Unit and integration tests are less flaky than UI-driven tests.
+
+They provide consistent results, reducing false positives and negatives.
+
+4. Balanced Coverage
+The pyramid ensures critical business logic is tested thoroughly at the base.
+
+End-to-end tests focus only on key workflows (e.g., login, checkout), avoiding over-testing trivial UI changes.
+
+5. Supports Agile & DevOps
+
+Fits naturally into Agile and CI/CD pipelines.
+
+Encourages continuous integration with fast unit tests and confidence in releases through selective E2E validation.
+
+Comparison of Test Levels
+
+   Layer	                           Purpose	               Speed	             Cost	                     Reliability	                      Example
+
+Unit Tests	             Validate small code units	          Fast	             Low	                       High	                        Test a function’s output
+Integration Tests	       Check module/service interaction	  Medium	             Medium                    	 Medium	                      API call between services
+End-to-End Tests        	Simulate user workflows	          Slow	               High                        	Low	                        User login + checkout
+
+2. What is Agile Test Quadrant? If i have to do Experience Based Testing, which test quadrant i need to choose and why?
+
+Agile Test Quadrants Overview
+
+Brian Marick introduced the Agile Testing Quadrants as a way to categorize different types of tests in Agile projects. 
+They help teams balance business-facing vs. technology-facing tests and supporting vs. critiquing the product.
+
+Here’s the structure:
+
+Quadrant	          Focus	                                       Type of Tests	                                                    Purpose
+Q1	          Technology-facing, supports development	    Unit tests, component tests     	                              Ensure code correctness, fast feedback
+Q2	          Business-facing, supports development	      Functional tests, story tests, prototypes 	                    Validate business logic and requirements
+Q3	        Business-facing, critique product	            Exploratory testing, usability testing, user acceptance	        Evaluate product from user perspective
+Q4	        Technology-facing, critique product	          Performance, security, scalability, reliability               	Assess non-functional qualities
+
+
+Where Does Experience-Based Testing Fit?
+
+Experience-Based Testing (like exploratory testing, scenario testing, error guessing) relies on tester’s skills, intuition, and domain knowledge rather than predefined scripts.
+
+This type of testing is business-facing and aims to critique the product by uncovering issues that scripted tests may miss.
+
+Therefore, it belongs in Quadrant Q3.  
+
+
+ Why Q3 for Experience-Based Testing?
+
+Q3 emphasizes user perspective and real-world scenarios.
+
+Experience-based testing helps discover usability issues, unexpected behaviors, and gaps in requirements.
+
+It complements automated tests by finding hidden defects that only human intuition and exploration can uncover.
+
+Example: A tester exploring a shopping cart system might notice confusing navigation or unexpected edge cases that automated tests wouldn’t catch.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
